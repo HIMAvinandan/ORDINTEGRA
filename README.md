@@ -5,6 +5,7 @@
 
 **Repository role:** Provisional ORDINEXT-related integration/validity initiative; exact project boundary and technical role require clarification.
 **Project state:** Repository README observed; integration semantics unverified.
+**Evidence quality:** Repository-observed one-line description; relationship to ORDINEXT and implementation semantics unverified.
 **Central dossier:** https://github.com/HIMAvinandan/xone/blob/main/PROJECTS/ordinal-web-integration/README.md
 **Source:** Xone `main` @ `4d8285f738bf`
 
