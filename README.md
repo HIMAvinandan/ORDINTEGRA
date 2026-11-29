@@ -7,7 +7,7 @@
 **Project state:** Repository README observed; integration semantics unverified.
 **Evidence quality:** Repository-observed one-line description; relationship to ORDINEXT and implementation semantics unverified.
 **Central dossier:** https://github.com/HIMAvinandan/xone/blob/main/PROJECTS/ordinal-web-integration/README.md
-**Source:** Xone `main` @ `4d8285f738bf`
+**Source:** Xone `main` @ `b2e20318a172`
 
 _This managed project-information section is synchronised from Xone. Repository-specific technical instructions below remain maintained at this location._
 <!-- XONE-PROJECT-SYNC:END -->
