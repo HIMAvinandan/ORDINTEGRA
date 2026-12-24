@@ -1,69 +1,39 @@
 # 02 — Main Parent Chronology Specification
 
-**Version:** 1.0.0 · **Status:** LOCKED
+**Version:** 1.1.0 · **Status:** Active, revised to event-led model
 
-## 1. Role
+## 1. Role and scope
 
-The parent page is a brief, visually coherent, continuous account of the user's life and activity from the earliest responsibly recordable antecedent to the present. It is the first point of entry and the navigation hub for all deeper chronology work.
+The parent page is an open-ended, news-style chronology of significant events and activities clearly related to the author's life, work, studies, projects, relationships and engagements. It may include contemporary developments across any discipline or field where the author's relationship is relevant and explicitly described. It is not restricted to a biography's conventional life stages, nor is it a general world-history timeline.
 
-## 2. Mandatory content for every period
+## 2. Unit of record: the bounded event
 
-Each period entry must include:
+The default unit is one individually identifiable event, activity or completed milestone with a definable subject and temporal boundary. Do not use broad life-period cards as substitutes for event records. Ongoing projects may be represented as ongoing activity records, but each completed milestone within them is a separate closed event. Unrelated events must not be combined merely because they share a subject.
 
-1. Stable period ID.
-2. Title describing the period, not a dramatic or conclusory label.
-3. Start date and end date, or an explicit precision/status marker where either is unknown.
-4. Duration, or an explicit statement that it is not yet determinable.
-5. A concise description of the activity, development or event sequence.
-6. The period's significance to the overall chronology.
-7. Status of the account and evidence.
-8. Link to the relevant branch timeline, or an explicit “planned / not yet created” status.
+Each event should include a stable event ID and anchor; descriptive title; event date or range at supported precision; date status; concise account; explicit relationship to the author; source/provenance and evidence status; significance/relevance; and branch/detail link where useful.
 
-## 3. Chronological coverage
+## 3. Open subject coverage and contemporary relations
 
-- Begin with the earliest antecedent relevant to the user's personal chronology, including prospective or pre-birth accounts where the user has identified them.
-- Keep prospective conception, biological conception, fertilisation, birth, registration and later identity records distinct.
-- Continue through early life, formation, education, research, work, projects, institutional development, publications, engagements and present activity where applicable.
-- Include periods of inactivity, interruption, transition or overlapping work when they materially explain the chronology.
-- Do not omit a known period merely because its exact date is unresolved; include it with an explicit uncertainty marker.
-- Do not manufacture a neat sequence where the evidence indicates concurrent, recurring or discontinuous activity.
+Include any significant matter clearly related to the author, regardless of discipline or conventional category. This may include personal events, education, research, science, medicine, technology, AI, finance, law, institutions, publishing, media, culture, public events and other contemporary advancements.
 
-## 4. Date and duration representation
+An external development may be included where the author encountered, studied, discussed, observed, participated in or was otherwise materially related to it. State the actual relationship. Inclusion alone does not establish causation, authorship, ownership, control, endorsement, participation or independent verification.
 
-- Store full known dates in ISO 8601 format (`YYYY-MM-DD`).
-- Where only a year or broader range is known, preserve that precision; do not invent a month or day.
-- Use “date not established”, “approximate”, “reported”, “disputed” or “ongoing” where appropriate.
-- Calculate a numeric duration only when the start and end basis support it. State whether endpoints are inclusive where that affects the result.
-- If an activity recurs, has interruptions or runs concurrently with another, represent those intervals rather than collapsing them into one misleading duration.
-- An ongoing period must show the date through which it has been reviewed.
-- Never calculate duration from an unverified start date or an assumed end date.
+Information the author has clarified, information previously discussed, and developments the author has only heard about may all be recorded, provided their distinct provenance and certainty are identified. Do not silently promote hearsay or a personal account into established fact.
 
-## 5. Summary length and detail placement
+## 4. Evidence and attribution vocabulary
 
-- Parent entries are concise summaries, normally one short paragraph.
-- Detailed event sequences, technical definitions, source quotations, evidence assessments and extended significance analysis belong in branch timelines or detail pages.
-- The parent may include a small number of milestones where needed to make the continuous story intelligible.
-- Do not turn the parent into a second copy of the branch timelines.
+Use clear statuses as applicable: **Documented** (identified record/source); **Personally reported** (author's account); **Previously discussed** (conversation record, underlying event may need corroboration); **Reported or encountered** (heard about or encountered; source and relationship require specification); **Disputed** (material contest or inconsistent evidence); **Under examination** (details unresolved); **Verified repository action** (specific repository file/commit checked, not proof of deployment).
 
-## 6. Page identity, attribution and descriptions
+Allegations and extraordinary claims must be attributed to their source and not presented as adjudicated facts without supporting findings.
 
-Every parent page and every major content block must have:
-- a unique page or block anchor;
-- a non-empty block attribution identifying the responsible author/source;
-- a concise page description for search indexing;
-- a concise social/share description;
-- an internal summary explaining the page's scope and role.
+## 5. Chronological placement and dates
 
-No attribution field may be left empty. If a source or authorship is unresolved, state “attribution unresolved” rather than omitting the field or guessing.
+Sort by event date, not discussion or entry date. Insert later-discovered earlier events at their proper historical position; retain discovery/entry date separately where useful. Preserve known precision (YYYY-MM-DD, year, range, approximate period or unknown). Never invent dates, sequences, durations, causal links or event boundaries. Keep prospective conception, biological conception, fertilisation, birth, registration and later identity records distinct where relevant. Represent overlap, recurrence and interruption honestly. For ongoing activity, state the review date; a completed milestone does not close the whole activity.
 
-## 7. Parent page design and navigation
+## 6. Parent-page content and navigation
 
-- Maintain the ORDINTEGRA visual standard defined in specification 06.
-- Display periods in chronological order, with clear dates/duration and readable short summaries.
-- Link each period to its branch or show its planned status.
-- Provide clear routes to the Branch Register and governing specifications.
-- Keep navigation stable and accessible on desktop and mobile.
+Present concise event summaries in chronological order. Entries may be visually grouped by year/date range but must not be replaced by broad period cards. Each summary links to relevant branch/detail records. A branch is not considered created until its target file exists and has been verified. Provide navigation to the branch register and specifications.
 
-## 8. Updates
+## 7. Page identity and updates
 
-A parent entry is updated only when new information materially changes the overview, period boundaries, duration, significance, evidence status or branch destination. Minor detail additions belong in the appropriate branch/detail page.
+Every page and major block needs a stable unique anchor/ID, non-empty block attribution, concise search and social descriptions, and an internal scope summary. If source or authorship is unresolved, state that explicitly. Follow maintenance/change control; preserve provenance and distinguish new evidence from earlier accounts.
