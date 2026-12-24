@@ -32,7 +32,7 @@ Sort by event date, not discussion or entry date. Insert later-discovered earlie
 
 ## 6. Parent-page content and navigation
 
-Present concise event summaries in chronological order. Entries may be visually grouped by year/date range but must not be replaced by broad period cards. Each summary links to relevant branch/detail records. A branch is not considered created until its target file exists and has been verified. Provide navigation to the branch register and specifications.
+Present concise event summaries in chronological order. Each entry title is limited to 70 characters and its summary to 160 characters; longer context belongs on the linked child page. Link directly from the relevant entry to an existing, verified child page. Do not display planned or not-yet-created coverage as site content. Avoid duplicate coverage cards when the entry already provides the direct link.
 
 ## 7. Page identity and updates
 
