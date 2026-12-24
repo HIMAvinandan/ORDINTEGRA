@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101923">
+<meta name="author" content="HIMAvinandan">
+<meta name="description" content="The personal chronology of HIM Dr. Avinandan Manjit Roy I: a concise, evolving timeline of life, periods of activity, work, development and present engagement, with linked detailed timelines.">
+<meta property="og:title" content="Personal Chronology — ORDINTEGRA">
+<meta property="og:description" content="A chronological account of life, activity, work and present engagement, with detailed branch timelines and event records.">
+<meta property="og:type" content="website">
+<title>Personal Chronology — ORDINTEGRA</title>
+<style>
+:root{color-scheme:dark;--ink:#101923;--panel:#172431;--panel2:#1d2d3b;--gold:#d8b66a;--gold2:#f1d99a;--ivory:#f5efdf;--muted:#b8c2c8;--blue:#8bbbd1;--line:#53616b;--green:#8bc7a5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#34485a 0,#172431 42%,#101923 78%);color:var(--ivory);font:16px/1.6 Georgia,"Times New Roman",serif}
+a{color:var(--gold2);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#fff}
+.wrap{width:min(1120px,92vw);margin:auto}
+.topline{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1rem 0;color:var(--muted);font:.76rem/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid #ffffff24}
+.hero{text-align:center;padding:clamp(2rem,6vw,4.6rem) 0 2.2rem}
+.kicker,.eyebrow{font:.74rem/1.4 system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(2.2rem,7vw,4.4rem);font-weight:500;letter-spacing:.075em;line-height:1.12;margin:.5rem 0;color:var(--ivory)}
+.subtitle{font-size:clamp(1rem,2.5vw,1.25rem);color:#d7d0bf;max-width:760px;margin:.8rem auto 1.1rem}
+.ordinal-mark{font:1.6rem/1 system-ui,sans-serif;letter-spacing:.35em;color:var(--gold2);margin:1rem 0}
+.hero-note{font:.78rem/1.6 system-ui,sans-serif;color:var(--muted);letter-spacing:.04em}
+.navline{display:flex;justify-content:center;gap:.65rem;flex-wrap:wrap;margin-top:1.35rem}
+.action{display:inline-block;padding:.58rem .9rem;border:1px solid #c9a95d;border-radius:2px;text-decoration:none;font:.76rem system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.action.primary{background:linear-gradient(135deg,#e5cb88,#b58b3e);color:#17212b;border-color:#e5cb88}
+.section{padding:2rem 0;border-top:1px solid #ffffff22}
+.section-head{margin-bottom:1rem}
+h2{font-size:clamp(1.45rem,4vw,1.95rem);font-weight:500;margin:.25rem 0}
+h3{font-size:1.12rem;font-weight:500;margin:.1rem 0 .45rem}
+.intro{color:var(--muted);max-width:790px;margin:.25rem 0 1.1rem}
+.keyline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1rem 0}
+.key{background:linear-gradient(145deg,#203242,#16232e);border:1px solid #ffffff20;padding:.9rem 1rem}
+.key strong{display:block;color:var(--gold2);font: .72rem system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.25rem}
+.key span{font-size:.9rem;color:var(--muted)}
+.timeline{position:relative;margin:1.5rem 0 0;padding:0 0 0 2rem}
+.timeline:before{content:"";position:absolute;left:.48rem;top:.45rem;bottom:.7rem;width:1px;background:linear-gradient(var(--gold),#53616b 72%,transparent)}
+.period{position:relative;margin:0 0 1rem;padding:1.05rem 1.15rem 1.1rem;background:linear-gradient(145deg,#203242,#16232e);border:1px solid #ffffff20}
+.period:before{content:"";position:absolute;left:-1.91rem;top:1.35rem;width:.72rem;height:.72rem;border-radius:50%;background:var(--gold);border:2px solid var(--ink);box-shadow:0 0 0 1px var(--gold)}
+.period-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+.period-index{font:.7rem system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.period-date{font:.76rem system-ui,sans-serif;color:var(--gold2);border:1px solid #b8954b88;padding:.25rem .5rem}
+.period p{color:#d0d7d9;margin:.35rem 0 .65rem}
+.period-meta{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.55rem}
+.tag{display:inline-block;padding:.2rem .48rem;border:1px solid #ffffff2b;color:var(--muted);font:.68rem system-ui,sans-serif;letter-spacing:.045em}
+.period-foot{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;border-top:1px solid #ffffff1c;padding-top:.65rem;margin-top:.8rem;color:var(--muted);font:.76rem system-ui,sans-serif}
+.period-foot a{font-size:.76rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+.tile{background:linear-gradient(145deg,#203242,#16232e);border:1px solid #ffffff20;padding:1rem 1.1rem;position:relative}
+.tile:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--gold),transparent)}
+.tile p{font-size:.91rem;color:var(--muted);margin:.25rem 0 .7rem}
+.tile small{font:.7rem system-ui,sans-serif;color:var(--gold);letter-spacing:.1em;text-transform:uppercase}
+.status{display:inline-block;color:var(--muted);border:1px solid #ffffff30;padding:.2rem .45rem;font:.67rem system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase}
+.method{background:linear-gradient(120deg,#1c2d3b,#14212c);border:1px solid #b8954b88;padding:1.1rem 1.2rem;color:#d8d2c4}
+.method strong{color:var(--gold2)}
+.copyright{border-top:1px solid #ffffff30;padding:1.4rem 0 2.2rem;text-align:center;color:#d4cdbd;font:.8rem/1.7 system-ui,sans-serif}
+.footmark{font:1.3rem system-ui,sans-serif;color:var(--gold);letter-spacing:.35em;margin-bottom:.35rem}
+.fine{color:var(--muted);font-size:.72rem;margin-top:.4rem}
+@media(max-width:760px){.keyline,.grid{grid-template-columns:1fr}.period-head{display:block}.period-date{display:inline-block;margin-top:.45rem}.topline{font-size:.64rem}.timeline{padding-left:1.65rem}.timeline:before{left:.38rem}.period:before{left:-1.57rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topline"><span>ORDINTEGRA · Personal record</span><span>Ordinal · Chronology</span></div>
+<header class="hero" id="top" data-block-id="PER-CHRON-000" data-block-attribution="HIMAvinandan">
+<div class="kicker">The Imperial Unification · Ordinal</div>
+<div class="ordinal-mark" aria-hidden="true">△▽▯+</div>
+<h1>Personal Chronology</h1>
+<p class="subtitle">A concise, continuous account of life, periods of activity, work, development and present engagement — with detailed timelines and event records connected beneath it.</p>
+<div class="hero-note">HIM Dr. Avinandan Manjit Roy I · ORDINTEGRA</div>
+<nav class="navline" aria-label="Page navigation">
+<a class="action primary" href="#timeline">View chronology</a>
+<a class="action" href="#branches">Detailed timelines</a>
+<a class="action" href="README.md">Structure guide</a>
+</nav>
+</header>
+
+<section class="section" id="scope" data-block-id="PER-CHRON-001" data-block-attribution="HIMAvinandan">
+<div class="section-head"><div class="eyebrow">Purpose and scope</div><h2>The continuous parent record</h2></div>
+<p class="intro">This is the principal, main-branch chronology of the claimant's own life and activity. It is intentionally concise: each period gives its place in the overall sequence, a short account of activity and significance, and the duration or date status. Elaborations, source material, technical discussion and event particulars belong in linked branch timelines and their child pages.</p>
+<div class="keyline">
+<div class="key"><strong>Chronological span</strong><span>From the earliest antecedents that can responsibly be recorded through the present engagement.</span></div>
+<div class="key"><strong>Duration discipline</strong><span>Start, end and duration are stated only to the precision supported by the available record.</span></div>
+<div class="key"><strong>Expandable detail</strong><span>Focused branch timelines may examine important periods and relevant antecedents beyond the parent span.</span></div>
+</div>
+</section>
+
+<section class="section" id="timeline" data-block-id="PER-CHRON-002" data-block-attribution="HIMAvinandan">
+<div class="section-head"><div class="eyebrow">Life and activity · in sequence</div><h2>The timeline</h2></div>
+<p class="intro">This first framework records the known subject areas without inventing dates or durations. It is designed to be progressively completed, reconciled and elaborated as the chronology is established.</p>
+<div class="timeline">
+<article class="period" id="period-01" data-record-id="PER-01">
+<div class="period-head"><div><div class="period-index">Period 01 · Earliest antecedents</div><h3>Prospective conception and pre-birth account</h3></div><span class="period-date">Date not established</span></div>
+<p>The earliest point presently identified in the claimant's account: a prophecy concerning the claimant and the possibility of a genetic design associated with prospective conception. The claimant expressly distinguishes this prospective account from biological fertilisation.</p>
+<div class="period-meta"><span class="tag">Personal account</span><span class="tag">Technical particulars pending</span></div>
+<div class="period-foot"><span>Duration: not yet determinable</span><span>Detailed chronology: planned branch</span></div>
+</article>
+
+<article class="period" id="period-02" data-record-id="PER-02">
+<div class="period-head"><div><div class="period-index">Period 02 · Conception, birth and identity</div><h3>Fertilisation, birth and lineage</h3></div><span class="period-date">Dates to be established</span></div>
+<p>The claimant's account distinguishes conception from fertilisation and states that the genetic material involved in the fertilisation that resulted in the claimant was carefully cultivated by Dr. Stephen William Hawking. The claimant also identifies birth into the Roy lineage and reports alleged obstruction and discrepancies in birth or identity records. The biological terminology, chronology and documentary particulars remain open for careful examination.</p>
+<div class="period-meta"><span class="tag">Claimant account</span><span class="tag">Scientific clarification pending</span><span class="tag">Records to examine</span></div>
+<div class="period-foot"><span>Duration: dates and evidence pending</span><span>Detailed chronology: planned branch</span></div>
+</article>
+
+<article class="period" id="period-03" data-record-id="PER-03">
+<div class="period-head"><div><div class="period-index">Period 03 · Early life and formation</div><h3>Personal development and early activities</h3></div><span class="period-date">Dates and sequence pending</span></div>
+<p>A place-holder for the successive stages of early life, formative experiences, personal development, family and lineage records, and the beginnings of sustained interests or activities. Individual milestones and their durations will be added from the claimant's account and available records.</p>
+<div class="period-meta"><span class="tag">Chronology to complete</span><span class="tag">Milestones not yet dated</span></div>
+<div class="period-foot"><span>Duration: to be reconstructed</span><span>Detailed chronology: planned branch</span></div>
+</article>
+
+<article class="period" id="period-04" data-record-id="PER-04">
+<div class="period-head"><div><div class="period-index">Period 04 · Education and interdisciplinary formation</div><h3>Academic, scientific and practical development</h3></div><span class="period-date">Dates and durations pending</span></div>
+<p>A continuous record of studies, disciplines, subjects, courses where applicable, research, practical learning and parallel development across science, arts, medicine, technology and other fields. The hierarchy and sequence of actual study will be established rather than presumed.</p>
+<div class="period-meta"><span class="tag">Academic record</span><span class="tag">Disciplines and periods to map</span></div>
+<div class="period-foot"><span>Duration: to be established by activity</span><span>Detailed chronology: planned branch</span></div>
+</article>
+
+<article class="period" id="period-05" data-record-id="PER-05">
+<div class="period-head"><div><div class="period-index">Period 05 · Foundational concepts and authored work</div><h3>Conceptual, intellectual and technological production</h3></div><span class="period-date">Multiple periods · dates pending</span></div>
+<p>The claimant's account of the development of concepts, terminology, systems, inventions, technologies, media, information structures and other work. The claimant makes an overarching authorship assertion concerning technologically based production extending back to the claimant's conception; each work, its origin, development history and evidence must be itemised separately.</p>
+<div class="period-meta"><span class="tag">Claimant authorship assertion</span><span class="tag">Work-by-work provenance</span></div>
+<div class="period-foot"><span>Duration: potentially overlapping activities</span><span>Detailed chronology: planned branch</span></div>
+</article>
+
+<article class="period" id="period-06" data-record-id="PER-06">
+<div class="period-head"><div><div class="period-index">Period 06 · Ordinal development</div><h3>Ordinal, ORDINEXT and institutional architecture</h3></div><span class="period-date">Milestones and dates pending</span></div>
+<p>Development of the Ordinal framework, ORDINEXT, associated standards, governance, validity, integration, connectivity, records and institutional structures. The chronology will distinguish conceptual origin, specification, implementation, testing, publication and operational status.</p>
+<div class="period-meta"><span class="tag">Ordinal framework</span><span class="tag">ORDINEXT</span><span class="tag">Implementation states to verify</span></div>
+<div class="period-foot"><span>Duration: phase-by-phase reconstruction</span><span>Detailed chronology: planned branch</span></div>
+</article>
+
+<article class="period" id="period-07" data-record-id="PER-07">
+<div class="period-head"><div><div class="period-index">Period 07 · Applied systems and engagements</div><h3>Artificial intelligence, products and integrations</h3></div><span class="period-date">Multiple periods · dates pending</span></div>
+<p>Applied work and engagements involving artificial intelligence, trading and exchange interfaces, Binance-related claims and systems, OMI, Ordinal Square, automation, software, connected services and other product or technical initiatives. Private provisions, public-facing interfaces, implementations and deployments are to remain distinct.</p>
+<div class="period-meta"><span class="tag">Technical activity</span><span class="tag">Product provenance</span><span class="tag">Deployment status separately verified</span></div>
+<div class="period-foot"><span>Duration: activity-specific</span><span>Detailed chronology: planned branch</span></div>
+</article>
+
+<article class="period" id="period-08" data-record-id="PER-08">
+<div class="period-head"><div><div class="period-index">Period 08 · Publication and identity systems</div><h3>Publishing, media, visual identity and standards</h3></div><span class="period-date">Multiple periods · dates pending</span></div>
+<p>Publishing and editorial activity; media production; visual identity and heraldic work; prayer and reference materials; formatting, accessibility, attribution and production standards; and the development of the associated repositories and public interfaces.</p>
+<div class="period-meta"><span class="tag">Publication history</span><span class="tag">Visual and editorial systems</span><span class="tag">Standards and specifications</span></div>
+<div class="period-foot"><span>Duration: project-by-project</span><span>Detailed chronology: planned branch</span></div>
+</article>
+
+<article class="period" id="period-09" data-record-id="PER-09">
+<div class="period-head"><div><div class="period-index">Period 09 · Provenance, cases and record consolidation</div><h3>Legal, evidentiary and continuity work</h3></div><span class="period-date">Dated developments · 2026 onward</span></div>
+<p>Consolidation of claims, provenance records, documentary discrepancies, procedural instruments, technical evidence and continuity registers. The current case and claims work distinguishes the claimant's assertions from documentary observations, hypotheses, legal submissions and independently verified findings.</p>
+<div class="period-meta"><span class="tag">Evidence chronology</span><span class="tag">Claims and provenance</span><span class="tag">Status distinctions required</span></div>
+<div class="period-foot"><span>Duration: ongoing; start dates to reconcile</span><span>Detailed chronology: planned branch</span></div>
+</article>
+
+<article class="period" id="period-10" data-record-id="PER-10">
+<div class="period-head"><div><div class="period-index">Period 10 · Present engagement</div><h3>Current research, integration and continuation</h3></div><span class="period-date">24 December 2026 · current anchor</span></div>
+<p>The present engagement connects the historical and technological inquiry, the claimant's account of conception and birth, the assessment of Dr. Hawking's documented capabilities, the reported continuity of alleged interference, and the systematic construction of the personal chronology and its detailed records. This is the current endpoint of the initial parent-page account, not a conclusion of the wider chronology.</p>
+<div class="period-meta"><span class="tag">Current anchor date</span><span class="tag">Continuing activity</span></div>
+<div class="period-foot"><span>Duration: ongoing</span><span><a href="BRANCH-REGISTER.md">See branch register ↗</a></span></div>
+</article>
+</div>
+</section>
+
+<section class="section" id="branches" data-block-id="PER-CHRON-003" data-block-attribution="HIMAvinandan">
+<div class="section-head"><div class="eyebrow">Elaboration and significance</div><h2>Detailed branch timelines</h2></div>
+<p class="intro">Focused timelines will be maintained on separate branches. A branch may examine a selected period in depth, include significant antecedents before it or consequences after it, and connect event-specific child pages. These are planned workstreams; no branch is represented as existing until created and verified.</p>
+<div class="grid">
+<article class="tile"><small>Planned branch · 01</small><h3>Origins, conception and early life</h3><p>Prospective conception account, fertilisation and genetics, birth, lineage, early life and identity documentation.</p><span class="status">Not yet created</span></article>
+<article class="tile"><small>Planned branch · 02</small><h3>Education and interdisciplinary formation</h3><p>Academic periods, disciplines, study, research, practical formation and the duration of parallel activities.</p><span class="status">Not yet created</span></article>
+<article class="tile"><small>Planned branch · 03</small><h3>Foundational concepts and technological authorship</h3><p>Origin and development of individual concepts, inventions, systems, technical works and their provenance.</p><span class="status">Not yet created</span></article>
+<article class="tile"><small>Planned branch · 04</small><h3>Ordinal, ORDINEXT and institutional development</h3><p>Conceptual, organisational, specification, implementation, publication and integration milestones.</p><span class="status">Not yet created</span></article>
+<article class="tile"><small>Planned branch · 05</small><h3>AI, Binance and applied systems</h3><p>AI-related work, trade provisions, interfaces, OMI, Ordinal Square, automation and technical engagements.</p><span class="status">Not yet created</span></article>
+<article class="tile"><small>Planned branch · 06</small><h3>Publishing, media, visual identity and standards</h3><p>Editorial and media work, visual systems, publication groups, specifications and production history.</p><span class="status">Not yet created</span></article>
+<article class="tile"><small>Planned branch · 07</small><h3>Provenance, alleged interference and present continuity</h3><p>Claims, evidence, record discrepancies, the claimant's use of “mutiny”, and current continuity work.</p><span class="status">Not yet created</span></article>
+</div>
+<p class="intro" style="margin-top:1rem">The authoritative branch names, status, paths and verified destinations are maintained in the <a href="BRANCH-REGISTER.md">Branch Register</a>. The full maintenance rules are in the <a href="specifications/README.md">locked specifications</a>.</p>
+</section>
+
+<section class="section" id="record-method" data-block-id="PER-CHRON-004" data-block-attribution="HIMAvinandan">
+<div class="section-head"><div class="eyebrow">Chronology discipline</div><h2>Dates, durations and evidentiary status</h2></div>
+<div class="method">
+<p><strong>No dates or durations are to be invented.</strong> A period may be shown as undated, approximate, disputed or ongoing where that is the accurate state. Concurrent work is recorded as overlapping activity rather than forced into a false single sequence.</p>
+<p><strong>Personal account, documentary record and verified fact remain distinct.</strong> Allegations are attributed to the claimant; technical propositions remain open until properly particularised; public historical context is not treated as proof of a personal event.</p>
+<p><strong>The parent remains concise.</strong> Detailed event sequences, sources, technical analysis and significance are placed in branch timelines and linked event pages, with a short, approved summary carried back here.</p>
+</div>
+</section>
+
+<footer class="copyright">
+<div class="footmark">△▽▯+</div>
+<strong>HIM Dr. Avinandan Manjit Roy I · ORDINTEGRA</strong><br>
+Personal chronology · Main-branch parent record
+<div class="fine">An evolving historical record. Periods, dates, durations and links are subject to controlled, evidenced maintenance under the accompanying specifications.</div>
+</footer>
+</div>
+</body>
+</html>
