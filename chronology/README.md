@@ -1,36 +1,31 @@
 # ORDINTEGRA — Personal Chronology
 
-**Status:** Governing index  
 **Canonical parent:** [Personal Chronology](index.html)  
-**Canonical branch:** `main`  
-**Specification status:** Locked; amendments require the approval and change-control process defined in the specifications.
+**Branch register:** [BRANCH-REGISTER.md](BRANCH-REGISTER.md)  
+**Canonical branch:** main
 
 ## Purpose
 
-The chronology is the continuous parent record of HIM Dr. Avinandan Manjit Roy I's life and activity, beginning at the earliest point that can responsibly be recorded and continuing to the present. It is not a general world-history timeline. External historical, scientific and technological events are included in focused child timelines only where they provide necessary context or significance to the personal chronology.
+An open-ended, event-led chronology of significant events and activities clearly related to the author's life and engagements. It can cover any discipline and contemporary development where the relationship is explicit. It is not restricted to broad biography periods and is not a general world-history timeline.
 
 ## Architecture
 
-1. **Main-branch parent page** — `index.html`; concise, continuous, chronological account of the user's periods of life and activity, including dates, durations, short descriptions and links to detailed timelines.
-2. **Branch timelines** — one focused timeline per important duration or subject-period, maintained on its own branch. A branch may include relevant antecedents or consequences outside the parent period it principally examines.
-3. **Event/detail child pages** — individual event, technical, evidentiary or significance pages linked from the relevant branch timeline. These may have further specialised pages where the detail warrants it.
+1. Main parent — concise event summaries in chronological order.
+2. Branch pages — focused timelines expanding particular subjects, event clusters or periods.
+3. Event/detail pages — bounded event records, technical analysis, sources and evidence particulars.
 
-## Main-branch contents
+A branch page is a child timeline in the site architecture; it does not automatically mean a separate Git branch.
 
-- `index.html` — parent chronology.
-- `README.md` — this structure and navigation guide.
-- `BRANCH-REGISTER.md` — authoritative register of branch timelines and their verified locations.
-- `specifications/` — locked architecture, content, page, branch, event and maintenance requirements.
-- `templates/` — reusable branch and event-page source templates.
+## Record integrity
+
+Each event distinguishes event date from report/discovery date; direct participation from observation or contextual awareness; personal account from external documentation; and ongoing activity from completed milestones. Unknown dates remain unknown. Later-discovered earlier events are inserted at their correct chronological position.
+
+Inclusion of a contemporary development does not imply authorship, causation, ownership, control or endorsement. Claims, allegations and extraordinary accounts are attributed and their verification status is made clear.
+
+## Current branch page
+
+[Contemporary World and Personal Engagements](branches/contemporary-world-and-personal-engagements/index.html) records contemporary developments and the user's relationship to them across fields.
 
 ## Governing specifications
 
-Read and apply all documents in [specifications/](specifications/README.md). The specifications are normative and apply to every timeline and child page in this system. A page is not conformant merely because it renders successfully.
-
-## Current completion state
-
-The parent page and governing specifications are established on `main`. The period summaries are an initial framework based only on information currently available. Dates, durations and specific milestones that have not yet been established are explicitly marked as pending. No branch timeline is represented as created until its branch and files have been verified and entered in the Branch Register.
-
-## Maintenance rule
-
-The parent page is the stable overview; branches carry depth. Changes to branch detail do not silently rewrite the parent. After review, only a concise and properly attributed summary is integrated into the parent, with the branch destination verified. Do not publish, merge, delete, rename, or materially alter this structure outside the locked change-control procedure.
+Apply the documents in [specifications/](specifications/README.md).
