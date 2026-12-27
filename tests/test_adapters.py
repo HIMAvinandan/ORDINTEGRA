@@ -59,7 +59,7 @@ def test_foundation_readback_independently_verifies_debugs_signature():
         "allocation_authorized":True,"payment_executed":False,"funds_transferred":False,
         "payload":payload,"signature_envelope":{
             "schema":"ocf-assignment-bound-payable-allocation-signature/1",
-            "signature_verified":True,"payload_digest_sha256":payload_digest,
+            "algorithm":"ed25519","signature_verified":True,"payload_digest_sha256":payload_digest,
             "signing_metadata":metadata,"signature_base64":base64.b64encode(signature).decode()}}
     allocation={"allocation_id":"a1","authorization_ref":sha256(
         json.dumps(authorization,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode())}
