@@ -71,7 +71,6 @@ def _verify_detached(public_key_pem: bytes, data: bytes, signature: bytes, algor
         from cryptography.exceptions import InvalidSignature
         from cryptography.hazmat.primitives import hashes, serialization
         from cryptography.hazmat.primitives.asymmetric import ec, ed25519, padding, rsa
-            from cryptography.hazmat.primitives.asymmetric.utils import encode_dss_signature
         key = serialization.load_pem_public_key(public_key_pem)
         if algorithm == "ed25519" and isinstance(key, ed25519.Ed25519PublicKey):
             key.verify(signature, data)
@@ -346,6 +345,7 @@ class WordPressTransactionTokenVerifier:
             public = key["public_key_pem"]
             from cryptography.hazmat.primitives import hashes, serialization
             from cryptography.hazmat.primitives.asymmetric import ec, ed25519, padding, rsa
+            from cryptography.hazmat.primitives.asymmetric.utils import encode_dss_signature
             public_key = serialization.load_pem_public_key(public)
             if algorithm == "EdDSA" and isinstance(public_key,ed25519.Ed25519PublicKey):
                 public_key.verify(signature,signed)
