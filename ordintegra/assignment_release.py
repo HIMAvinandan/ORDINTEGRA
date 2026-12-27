@@ -467,6 +467,12 @@ class AssignmentReleaseService:
         assignment = self.store.get(transaction_id, assignment_id, assignment_version)
         if assignment is None or assignment["state"] not in {"RELEASED","ACCEPTED"}:
             raise AssignmentDenied("only a currently released assignment version can be accepted")
+        if assignment["state"] == "ACCEPTED" and assignment["acceptance_event_json"]:
+            existing = json.loads(assignment["acceptance_event_json"])
+            if (existing.get("payload") == acceptance_payload
+                and existing.get("signature_envelope") == acceptance_envelope):
+                return existing
+            raise AssignmentDenied("assignment version already has a different acceptance event")
         if caller_id != assignment["assignee_principal"]:
             raise AssignmentDenied("only the exact intended assignee may accept this assignment")
         release_event = json.loads(assignment["release_event_json"])
