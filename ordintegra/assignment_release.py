@@ -648,6 +648,7 @@ class AssignmentReleaseService:
             "recipient_reference":allocation_record.get("recipient_ref"),
             "compensation_terms_digest_sha256":row["compensation_terms_digest_sha256"],
             "assignee_principal":row["assignee_principal"],
+            "expires_at":row["expires_at"],
             "release_event_digest_sha256":row["release_event_digest_sha256"],
             "release_event":release_event,
             "acceptance_event":json.loads(row["acceptance_event_json"]) if row["acceptance_event_json"] else None,
