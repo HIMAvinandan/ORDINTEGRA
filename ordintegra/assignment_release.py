@@ -142,6 +142,7 @@ class AssignmentReleaseStore:
                     risk_plan_json TEXT,
                     risk_plan_digest_sha256 TEXT,
                     document_set_digest_sha256 TEXT,
+                    document_bindings_json TEXT,
                     allocation_id TEXT,
                     allocation_digest_sha256 TEXT,
                     release_event_json TEXT,
@@ -368,14 +369,17 @@ class AssignmentReleaseService:
         }
         if any(claims.get(k) != v for k, v in token_scope.items()):
             raise AssignmentDenied("WordPress token does not bind the exact assignment and compensation terms")
-        docs = self.document_verifier(document_bindings, set(REQUIRED_DOCUMENT_IDS))
+        transfer_required = claims.get("delegatory_required") is True
+        required_document_ids = set(REQUIRED_DOCUMENT_IDS)
+        if transfer_required:
+            required_document_ids.add(DELEGATORY_DOCUMENT_ID)
+        docs = self.document_verifier(document_bindings, required_document_ids)
         if not isinstance(docs, dict) or docs.get("valid") is not True:
             raise AssignmentDenied("published WordPress document revisions failed live verification")
         document_digest = _digest_text(docs.get("document_set_digest_sha256"), "document_set_digest_sha256")
         if claims.get("document_set_digest_sha256") != document_digest:
             raise AssignmentDenied("WordPress token and live published-document set digest differ")
         page_ids = {item.get("page_id") for item in document_bindings if isinstance(item, dict)}
-        transfer_required = claims.get("delegatory_required") is True
         if transfer_required and DELEGATORY_DOCUMENT_ID not in page_ids:
             raise AssignmentDenied("published Delegatory document 567 is required for this transfer/collection/delivery step")
         allocation_result = self.allocation_reader(allocation_id)
@@ -412,6 +416,7 @@ class AssignmentReleaseService:
             "risk_plan_digest_sha256":assignment["risk_plan_digest_sha256"],
             "released_at":now.isoformat().replace("+00:00","Z"),
             "expires_at":expiry.isoformat().replace("+00:00","Z"),
+            "delegatory_required":transfer_required,
         }
         metadata = {
             "domain":DOMAIN.decode("ascii").strip(),"event":"assignment_released",
@@ -444,11 +449,12 @@ class AssignmentReleaseService:
             if current_row is None or current_row["state"] != "RISK_COVERED":
                 raise AssignmentDenied("assignment changed during release; no release event was recorded")
             db.execute(
-                "UPDATE assignments SET state='RELEASED',document_set_digest_sha256=?,allocation_id=?,"
+                "UPDATE assignments SET state='RELEASED',document_set_digest_sha256=?,document_bindings_json=?,allocation_id=?,"
                 "allocation_digest_sha256=?,release_event_json=?,release_event_digest_sha256=?,release_idempotency_key=? "
                 "WHERE transaction_id=? AND assignment_id=? AND assignment_version=?",
-                (document_digest,allocation_id,allocation_digest,response_json,response_digest,idempotency_key,
-                 transaction_id,assignment_id,assignment_version))
+                (document_digest,json.dumps(document_bindings,sort_keys=True,separators=(",",":"),
+                 ensure_ascii=False,allow_nan=False),allocation_id,allocation_digest,response_json,response_digest,
+                 idempotency_key,transaction_id,assignment_id,assignment_version))
             self.store.append_event(db, {"event":"assignment_released","caller_id":caller_id,
                 "transaction_id":transaction_id,"assignment_id":assignment_id,
                 "assignment_version":assignment_version,"release_event_digest_sha256":response_digest,
@@ -499,13 +505,49 @@ class AssignmentReleaseService:
         row = self.store.get(transaction_id, assignment_id, assignment_version)
         if row is None:
             raise AssignmentServiceError("assignment version not found")
+        released_in_ledger = row["state"] in {"RELEASED","ACCEPTED"}
+        risk_valid = False
+        documents_current = False
+        allocation_current = False
+        if row["risk_plan_json"] and row["risk_plan_digest_sha256"]:
+            try:
+                plan = json.loads(row["risk_plan_json"])
+                risk_valid = (_verify_risk_plan(plan, assignment_id, assignment_version,
+                    self.risk_approval_verifier) == row["risk_plan_digest_sha256"])
+            except Exception:
+                risk_valid = False
+        if released_in_ledger:
+            try:
+                bindings = json.loads(row["document_bindings_json"] or "[]")
+                release_payload = json.loads(row["release_event_json"])["payload"]
+                required_ids = set(REQUIRED_DOCUMENT_IDS)
+                if release_payload.get("delegatory_required") is True:
+                    required_ids.add(DELEGATORY_DOCUMENT_ID)
+                current_docs = self.document_verifier(bindings, required_ids)
+                documents_current = (isinstance(current_docs, dict)
+                    and current_docs.get("valid") is True
+                    and current_docs.get("document_set_digest_sha256") == row["document_set_digest_sha256"])
+            except Exception:
+                documents_current = False
+            try:
+                token_digest = release_payload["transaction_token_digest_sha256"]
+                allocation_result = self.allocation_reader(row["allocation_id"])
+                allocation, current_allocation_digest = self._validate_allocation(
+                    allocation_result, assignment=row, allocation_id=row["allocation_id"],
+                    token_digest=token_digest, document_digest=row["document_set_digest_sha256"])
+                allocation_current = current_allocation_digest == row["allocation_digest_sha256"]
+            except Exception:
+                allocation_current = False
+        release_valid = (released_in_ledger and risk_valid and documents_current and allocation_current)
+        effective_state = row["state"] if release_valid or not released_in_ledger else "SUSPENDED"
         return {
             "transaction_id":transaction_id,"assignment_id":assignment_id,
-            "assignment_version":assignment_version,"state":row["state"],
-            "deposition_allocated":bool(row["allocation_id"] and row["allocation_digest_sha256"]),
-            "risk_coverage_complete":bool(row["risk_plan_digest_sha256"]),
-            "assignment_released":row["state"] in {"RELEASED","ACCEPTED"},
-            "assignment_accepted":row["state"]=="ACCEPTED",
+            "assignment_version":assignment_version,"state":effective_state,
+            "deposition_allocated":allocation_current,
+            "risk_coverage_complete":risk_valid,
+            "document_set_current":documents_current,
+            "assignment_released":release_valid,
+            "assignment_accepted":row["state"]=="ACCEPTED" and release_valid,
             "contract_active":False,"private_permission_active":False,"settled":False,
             "contract_expires_at":None,
             "release_event":json.loads(row["release_event_json"]) if row["release_event_json"] else None,
