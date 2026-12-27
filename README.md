@@ -40,3 +40,12 @@ For project enquiries, collaboration, or requests for permission to use, adapt, 
 ## Personal Chronology
 
 The continuous personal chronology is maintained in [chronology/index.html](chronology/index.html). Its branch structure, register, templates and locked maintenance specifications are documented in [chronology/README.md](chronology/README.md) and [chronology/specifications/](chronology/specifications/README.md).
+
+
+## Current assignment-authority implementation and validation — 2026-12-27
+
+PR #1 current head `09c9671405c7bc05f958d3d05b186661932a6576` is open, draft and unmerged. Its complete test suite passed in run #52107950057. The branch adds immutable assignment-version registration, risk-coverage evidence, exact Foundation allocation read-back, published WordPress document-set checks, separately signed assignment release and assignee acceptance, current-state read-back and fail-closed suspension when required evidence changes.
+
+Foundation PR #24 current-head v2 payable tests passed (#52107935099); Debugs PR #29 current-head assignment verification tests passed (#52107944316); OMI PR #33 pass-through handoff tests passed (#52108012049). These are separate CI runs, not a single deployed end-to-end test.
+
+Production WordPress transaction-token verification and live published-page resolver, Foundation/Debugs mTLS and key dependencies, ORDINTEGRA KMS/HSM key, durable hosted state/audit and runtime deployment remain pending. ORDINTEGRA alone owns assignment release/acceptance; the service does not execute payments or transfer funds.
