@@ -313,7 +313,13 @@ class WordPressTokenNonceStore:
 
 
 class WordPressTransactionTokenVerifier:
-    """Verifies one-time WordPress-issued compact JWS transaction tokens."""
+    """Optional one-time JWS verifier for a separately specified issuer.
+
+    The published WordPress page 662 defines the Transaction Initiation Token
+    as a monetary TrT deposit/qualification term. It does not expose a JWT
+    issuance endpoint. Do not wire this adapter to page 662 unless a separate
+    cryptographic issuer is explicitly provisioned and documented.
+    """
 
     def __init__(self, *, issuer: str, audience: str,
                  public_key_resolver: Callable[[str], dict[str, Any]],
