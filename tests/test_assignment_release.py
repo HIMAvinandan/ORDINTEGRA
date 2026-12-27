@@ -36,7 +36,7 @@ def risk_plan(residual="MEDIUM"):
     }
 
 
-def build_service(tmp_path, *, delegatory=False):
+def build_service(tmp_path, *, delegatory=False, risk_residual='MEDIUM', record_risk=True):
     store = AssignmentReleaseStore(tmp_path / "ordintegra.sqlite")
     private = Ed25519PrivateKey.generate()
     public_pem = private.public_key().public_bytes(
@@ -50,7 +50,7 @@ def build_service(tmp_path, *, delegatory=False):
     document_digest = sha256(canonical_bytes({"bindings": bindings}))
     token = "signed-wordpress-transaction-token"
     token_digest = sha256(token.encode())
-    plan = risk_plan()
+    plan = risk_plan(risk_residual)
     risk_digest = sha256(canonical_bytes(plan))
     assignment = {"transaction_id":"transaction-1","assignment_id":"assignment-1",
         "assignment_version":"v1","assignee_principal":"assignee:1",
@@ -103,9 +103,10 @@ def build_service(tmp_path, *, delegatory=False):
         authorizer=lambda **kwargs:True,signature_verifier=signature_verifier,
         acceptance_verifier=lambda **kwargs:True)
     service.register_assignment(caller_id="ordintegra-admin",**assignment,authorisation_id="create-approval")
-    service.record_risk_coverage(caller_id="ordintegra-risk-reviewer",
-        transaction_id="transaction-1",assignment_id="assignment-1",
-        assignment_version="v1",risk_plan=plan,authorisation_id="risk-approval")
+    if record_risk:
+        service.record_risk_coverage(caller_id="ordintegra-risk-reviewer",
+            transaction_id="transaction-1",assignment_id="assignment-1",
+            assignment_version="v1",risk_plan=plan,authorisation_id="risk-approval")
     return service,assignment,token,bindings,allocation,current_document_digest
 
 
@@ -128,7 +129,8 @@ def test_assignment_release_requires_allocation_risk_documents_and_wordpress_tok
 
 
 def test_high_residual_risk_blocks_coverage(tmp_path):
-    service,assignment,token,bindings,allocation,_=build_service(tmp_path)
+    service,assignment,token,bindings,allocation,_=build_service(
+        tmp_path, risk_residual="HIGH", record_risk=False)
     bad=risk_plan("HIGH")
     with pytest.raises(AssignmentDenied,match="high or critical"):
         service.record_risk_coverage(caller_id="ordintegra-risk-reviewer",
