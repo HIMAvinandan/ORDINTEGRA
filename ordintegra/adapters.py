@@ -61,6 +61,7 @@ def _verify_detached(public_key_pem: bytes, data: bytes, signature: bytes, algor
         from cryptography.exceptions import InvalidSignature
         from cryptography.hazmat.primitives import hashes, serialization
         from cryptography.hazmat.primitives.asymmetric import ec, ed25519, padding, rsa
+            from cryptography.hazmat.primitives.asymmetric.utils import encode_dss_signature
         key = serialization.load_pem_public_key(public_key_pem)
         if algorithm == "ed25519" and isinstance(key, ed25519.Ed25519PublicKey):
             key.verify(signature, data)
@@ -343,7 +344,7 @@ class WordPressTransactionTokenVerifier:
             elif algorithm == "ES256" and isinstance(public_key,ec.EllipticCurvePublicKey):
                 if len(signature)!=64:
                     return {"valid":False}
-                der=ec.utils.encode_dss_signature(int.from_bytes(signature[:32],"big"),
+                der=encode_dss_signature(int.from_bytes(signature[:32],"big"),
                     int.from_bytes(signature[32:],"big"))
                 public_key.verify(der,signed,ec.ECDSA(hashes.SHA256()))
             else:
@@ -356,11 +357,13 @@ class WordPressTransactionTokenVerifier:
                 or exp<=now or nbf>now or iat>now or exp-iat>self.max_lifetime_seconds
                 or iat>now+30):
                 return {"valid":False}
-            jti=claims.get("jti")
-            if not isinstance(jti,str) or not jti or not self.nonce_store.consume(jti,exp):
+            if exp<=iat:
                 return {"valid":False}
+            jti=claims.get("jti")
             required=("transaction_id","assignment_id","assignment_version","assignee_principal",
                 "compensation_terms_digest_sha256","document_set_digest_sha256")
+            if not isinstance(jti,str) or not jti:
+                return {"valid":False}
             if any(not isinstance(claims.get(k),str) or not claims[k].strip() for k in required):
                 return {"valid":False}
             for field in ("compensation_terms_digest_sha256","document_set_digest_sha256"):
@@ -368,6 +371,8 @@ class WordPressTransactionTokenVerifier:
                 if len(value)!=64 or any(ch not in "0123456789abcdef" for ch in value):
                     return {"valid":False}
             if not isinstance(claims.get("delegatory_required"),bool):
+                return {"valid":False}
+            if not self.nonce_store.consume(jti,exp):
                 return {"valid":False}
             return {"valid":True,"claims":claims}
         except Exception:
