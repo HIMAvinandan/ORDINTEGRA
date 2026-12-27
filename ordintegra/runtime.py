@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from .assignment_release import AssignmentReleaseService, AssignmentReleaseStore
-from .adapters import FoundationAllocationClient, WordPressPublishedDocumentVerifier, WordPressTransactionTokenVerifier
+from .adapters import FoundationAllocationClient, WordPressPublishedDocumentVerifier
 
 
 def build_assignment_service(
@@ -15,7 +15,7 @@ def build_assignment_service(
     database: str | Path,
     foundation: FoundationAllocationClient,
     wordpress_documents: WordPressPublishedDocumentVerifier,
-    wordpress_tokens: WordPressTransactionTokenVerifier,
+    transaction_initiation_verifier: Callable[[str], dict[str, Any]],
     signer: Any,
     key_resolver: Callable[[str], dict[str, Any]],
     authorizer: Callable[..., bool],
@@ -27,7 +27,7 @@ def build_assignment_service(
         raise ValueError("Foundation mTLS readback and independent allocation verifier are required")
     return AssignmentReleaseService(
         store=AssignmentReleaseStore(database),
-        token_verifier=wordpress_tokens,
+        token_verifier=transaction_initiation_verifier,
         document_verifier=wordpress_documents,
         allocation_reader=foundation,
         allocation_verifier=foundation.verify_allocation,
