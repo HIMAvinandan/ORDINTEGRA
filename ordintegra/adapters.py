@@ -29,8 +29,17 @@ WORDPRESS_PAGE_PERMALINKS = {
     566: "https://publinc.wordpress.com/the-imperial-unification-ordinal-report/",
     569: "https://publinc.wordpress.com/the-imperial-unification-ordinal-report/report-format/",
     567: "https://publinc.wordpress.com/the-imperial-unification-ordinal-report/report-format/delegatory/",
+    728: "https://publinc.wordpress.com/the-imperial-unification/the-imperial-unification-standard-initiative-individual-step-ordinal/",
+    426: "https://publinc.wordpress.com/the-imperial-unification/the-imperial-unification-ordinal-courtesy/",
+    429: "https://publinc.wordpress.com/the-imperial-unification/the-imperial-unification-ordinal-courtesy/initial-courtesy/",
+    431: "https://publinc.wordpress.com/the-imperial-unification/the-imperial-unification-ordinal-courtesy/evidential-courtesy/",
+    330: "https://publinc.wordpress.com/state-of-due-liability/",
+    85: "https://publinc.wordpress.com/pub/",
+    767: "https://publinc.wordpress.com/",
 }
 WORDPRESS_SITE = "https://publinc.wordpress.com"
+CONTEXT_DOCUMENT_IDS = frozenset({728, 426, 429, 431, 330, 85, 767})
+DEFAULT_DOCUMENT_BINDING_IDS = REQUIRED_DOCUMENT_IDS if "REQUIRED_DOCUMENT_IDS" in globals() else frozenset({662, 162, 331, 1079, 337, 566, 569}) | CONTEXT_DOCUMENT_IDS
 ALLOCATION_DOMAIN = b"OCF-ASSIGNMENT-BOUND-PAYABLE-ALLOCATION-AUTH/1\n"
 
 
