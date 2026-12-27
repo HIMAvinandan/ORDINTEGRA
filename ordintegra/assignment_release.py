@@ -68,7 +68,7 @@ def _digest_text(value: Any, field: str) -> str:
 def _verify_risk_plan(plan: dict[str, Any], assignment_id: str, version: str,
                       approval_verifier: Callable[..., bool]) -> str:
     if not isinstance(plan, dict) or plan.get("schema") != "ordintegra-risk-coverage/1":
-        raise AssignmentServiceError("risk plan schema must be ordintegrа-risk-coverage/1")
+        raise AssignmentServiceError("risk plan schema must be ordintegra-risk-coverage/1")
     if plan.get("assignment_id") != assignment_id or plan.get("assignment_version") != version:
         raise AssignmentServiceError("risk plan is not bound to the exact assignment version")
     steps = plan.get("steps")
@@ -322,6 +322,8 @@ class AssignmentReleaseService:
         }
         if any(allocation.get(k) != v for k, v in expected.items()):
             raise AssignmentDenied("Foundation allocation is not bound to this exact transaction, assignment and evidence")
+        if allocation.get("designation") != "ORDINEXT":
+            raise AssignmentDenied("only an ORDINEXT-designated payable allocation can support ORDINEXT assignment release")
         if result.get("allocation_digest_sha256") != sha256(canonical_bytes(allocation)):
             raise AssignmentDenied("Foundation allocation readback digest is invalid")
         if self.allocation_verifier(result) is not True:
