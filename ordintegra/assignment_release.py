@@ -578,6 +578,7 @@ class AssignmentReleaseService:
                 risk_valid = False
         release_payload = {}
         release_event = None
+        allocation_record = {}
         if released_in_ledger:
             try:
                 bindings = json.loads(row["document_bindings_json"] or "[]")
@@ -601,7 +602,7 @@ class AssignmentReleaseService:
             try:
                 token_digest = release_payload["transaction_token_digest_sha256"]
                 allocation_result = self.allocation_reader(row["allocation_id"])
-                allocation, current_allocation_digest = self._validate_allocation(
+                allocation_record, current_allocation_digest = self._validate_allocation(
                     allocation_result, assignment=row, allocation_id=row["allocation_id"],
                     token_digest=token_digest, document_digest=row["document_set_digest_sha256"])
                 allocation_current = current_allocation_digest == row["allocation_digest_sha256"]
@@ -637,6 +638,17 @@ class AssignmentReleaseService:
             "acceptance_signature_valid":acceptance_valid,
             "contract_active":False,"private_permission_active":False,"settled":False,
             "contract_expires_at":None,
+            "transaction_token_digest_sha256":release_payload.get("transaction_token_digest_sha256"),
+            "allocation_id":row["allocation_id"],
+            "allocation_digest_sha256":row["allocation_digest_sha256"],
+            "risk_plan_digest_sha256":row["risk_plan_digest_sha256"],
+            "document_set_digest_sha256":row["document_set_digest_sha256"],
+            "designation":allocation_record.get("designation"),
+            "asset_id":allocation_record.get("asset_code"),
+            "recipient_reference":allocation_record.get("recipient_ref"),
+            "compensation_terms_digest_sha256":row["compensation_terms_digest_sha256"],
+            "assignee_principal":row["assignee_principal"],
+            "release_event_digest_sha256":row["release_event_digest_sha256"],
             "release_event":release_event,
             "acceptance_event":json.loads(row["acceptance_event_json"]) if row["acceptance_event_json"] else None,
         }
