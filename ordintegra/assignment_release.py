@@ -516,6 +516,7 @@ class AssignmentReleaseService:
                     self.risk_approval_verifier) == row["risk_plan_digest_sha256"])
             except Exception:
                 risk_valid = False
+        release_payload = {}
         if released_in_ledger:
             try:
                 bindings = json.loads(row["document_bindings_json"] or "[]")
