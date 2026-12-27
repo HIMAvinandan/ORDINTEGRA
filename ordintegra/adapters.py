@@ -166,14 +166,17 @@ class FoundationAllocationClient:
                 or authorization.get("funds_transferred") is not False
                 or envelope.get("schema") != "ocf-assignment-bound-payable-allocation-signature/1"
                 or envelope.get("signature_verified") is not True
-                or metadata.get("domain") != ALLOCATION_DOMAIN.decode("ascii").strip()):
+                or metadata.get("domain") != ALLOCATION_DOMAIN.decode("ascii").strip()
+                or metadata.get("algorithm") != envelope.get("algorithm")):
                 return False
             payload_digest = sha256(canonical_bytes(payload))
             if envelope.get("payload_digest_sha256") != payload_digest or metadata.get("payload_digest_sha256") != payload_digest:
                 return False
             key_id = metadata.get("key_id")
             key = self.public_key_resolver(key_id)
-            if not isinstance(key, dict) or key.get("status") != "active" or key.get("purpose") != "payable_allocation":
+            if (not isinstance(key, dict) or key.get("status") != "active"
+                or key.get("purpose") != "payable_allocation"
+                or key.get("algorithm") != envelope.get("algorithm")):
                 return False
             public_pem = key.get("public_key_pem")
             if not isinstance(public_pem, bytes):
