@@ -500,6 +500,55 @@ class AssignmentReleaseService:
                 "assignment_version":assignment_version})
         return event
 
+    def _verify_release_event(self, event: dict[str, Any], row: dict[str, Any]) -> bool:
+        try:
+            if event.get("schema") != "ocf-ordintegra-assignment-release-event/1" or event.get("state") != "assignment_released":
+                return False
+            payload = event.get("payload")
+            envelope = event.get("signature_envelope")
+            metadata = envelope.get("signing_metadata") if isinstance(envelope, dict) else None
+            if not isinstance(payload, dict) or not isinstance(envelope, dict) or not isinstance(metadata, dict):
+                return False
+            if envelope.get("schema") != "ocf-ordintegra-assignment-release-signature/1" or envelope.get("signature_verified") is not True:
+                return False
+            if metadata.get("domain") != DOMAIN.decode("ascii").strip():
+                return False
+            if envelope.get("payload_digest_sha256") != sha256(canonical_bytes(payload)):
+                return False
+            if metadata.get("payload_digest_sha256") != sha256(canonical_bytes(payload)):
+                return False
+            expected = {
+                "transaction_id": row["transaction_id"],
+                "assignment_id": row["assignment_id"],
+                "assignment_version": row["assignment_version"],
+                "assignee_principal": row["assignee_principal"],
+                "compensation_terms_digest_sha256": row["compensation_terms_digest_sha256"],
+                "allocation_id": row["allocation_id"],
+                "allocation_digest_sha256": row["allocation_digest_sha256"],
+                "risk_plan_digest_sha256": row["risk_plan_digest_sha256"],
+                "document_set_digest_sha256": row["document_set_digest_sha256"],
+            }
+            if any(payload.get(k) != v for k, v in expected.items()):
+                return False
+            key_id = metadata.get("key_id")
+            key = self.key_resolver(key_id)
+            if not isinstance(key, dict) or key.get("status") != "active" or key.get("purpose") != "ordinext_assignment_release":
+                return False
+            public_pem = key.get("public_key_pem")
+            algorithm = envelope.get("algorithm")
+            if not isinstance(public_pem, bytes) or algorithm != metadata.get("algorithm"):
+                return False
+            from cryptography.hazmat.primitives import serialization
+            public_key = serialization.load_pem_public_key(public_pem)
+            der = public_key.public_bytes(serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo)
+            if sha256(der) != metadata.get("public_key_fingerprint_sha256"):
+                return False
+            signature = base64.b64decode(envelope["signature_base64"], validate=True)
+            signing_input = DOMAIN + canonical_bytes(metadata)
+            return self.signature_verifier(public_pem, signing_input, signature, algorithm) is True
+        except Exception:
+            return False
+
     def assignment_state(self, *, transaction_id: str, assignment_id: str,
                          assignment_version: str) -> dict[str, Any]:
         row = self.store.get(transaction_id, assignment_id, assignment_version)
@@ -509,6 +558,11 @@ class AssignmentReleaseService:
         risk_valid = False
         documents_current = False
         allocation_current = False
+        release_signature_valid = False
+        acceptance_valid = False
+        audit_chain_valid = self.verify_audit()[0]
+        now = datetime.now(timezone.utc)
+        assignment_expired = _utc(row["expires_at"], "assignment expiry") <= now
         if row["risk_plan_json"] and row["risk_plan_digest_sha256"]:
             try:
                 plan = json.loads(row["risk_plan_json"])
@@ -517,10 +571,12 @@ class AssignmentReleaseService:
             except Exception:
                 risk_valid = False
         release_payload = {}
+        release_event = None
         if released_in_ledger:
             try:
                 bindings = json.loads(row["document_bindings_json"] or "[]")
-                release_payload = json.loads(row["release_event_json"])["payload"]
+                release_event = json.loads(row["release_event_json"])
+                release_payload = release_event["payload"]
                 required_ids = set(REQUIRED_DOCUMENT_IDS)
                 if release_payload.get("delegatory_required") is True:
                     required_ids.add(DELEGATORY_DOCUMENT_ID)
@@ -528,8 +584,14 @@ class AssignmentReleaseService:
                 documents_current = (isinstance(current_docs, dict)
                     and current_docs.get("valid") is True
                     and current_docs.get("document_set_digest_sha256") == row["document_set_digest_sha256"])
+                release_signature_valid = (
+                    sha256(json.dumps(release_event,sort_keys=True,separators=(",",":"),
+                        ensure_ascii=False,allow_nan=False).encode("utf-8")) == row["release_event_digest_sha256"]
+                    and self._verify_release_event(release_event, row)
+                )
             except Exception:
                 documents_current = False
+                release_signature_valid = False
             try:
                 token_digest = release_payload["transaction_token_digest_sha256"]
                 allocation_result = self.allocation_reader(row["allocation_id"])
@@ -539,19 +601,37 @@ class AssignmentReleaseService:
                 allocation_current = current_allocation_digest == row["allocation_digest_sha256"]
             except Exception:
                 allocation_current = False
-        release_valid = (released_in_ledger and risk_valid and documents_current and allocation_current)
-        effective_state = row["state"] if release_valid or not released_in_ledger else "SUSPENDED"
+            if row["state"] == "ACCEPTED" and row["acceptance_event_json"]:
+                try:
+                    acceptance_event = json.loads(row["acceptance_event_json"])
+                    acceptance_valid = (
+                        acceptance_event.get("state") == "assignment_accepted"
+                        and self.acceptance_verifier(
+                            principal=row["assignee_principal"],
+                            payload=acceptance_event.get("payload"),
+                            envelope=acceptance_event.get("signature_envelope"),
+                        ) is True
+                    )
+                except Exception:
+                    acceptance_valid = False
+        release_valid = (released_in_ledger and not assignment_expired and risk_valid
+            and documents_current and allocation_current and release_signature_valid and audit_chain_valid)
+        effective_state = ("EXPIRED" if assignment_expired else
+            (row["state"] if release_valid or not released_in_ledger else "SUSPENDED"))
         return {
             "transaction_id":transaction_id,"assignment_id":assignment_id,
             "assignment_version":assignment_version,"state":effective_state,
             "deposition_allocated":allocation_current,
             "risk_coverage_complete":risk_valid,
             "document_set_current":documents_current,
+            "release_signature_valid":release_signature_valid,
+            "audit_chain_valid":audit_chain_valid,
             "assignment_released":release_valid,
-            "assignment_accepted":row["state"]=="ACCEPTED" and release_valid,
+            "assignment_accepted":row["state"]=="ACCEPTED" and release_valid and acceptance_valid,
+            "acceptance_signature_valid":acceptance_valid,
             "contract_active":False,"private_permission_active":False,"settled":False,
             "contract_expires_at":None,
-            "release_event":json.loads(row["release_event_json"]) if row["release_event_json"] else None,
+            "release_event":release_event,
             "acceptance_event":json.loads(row["acceptance_event_json"]) if row["acceptance_event_json"] else None,
         }
 
