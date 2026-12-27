@@ -78,7 +78,9 @@ def _verify_detached(public_key_pem: bytes, data: bytes, signature: bytes, algor
             digest = hashes.SHA256()
             key.verify(signature, data, padding.PSS(
                 mgf=padding.MGF1(digest), salt_length=digest.digest_size), digest)
-        elif algorithm == "ecdsa-sha256" and isinstance(key, ec.EllipticCurvePublicKey):
+        elif (algorithm in {"ecdsa-sha256", "ecdsa-secp256k1-sha256"}
+              and isinstance(key, ec.EllipticCurvePublicKey)
+              and key.curve.name == ("secp256k1" if algorithm == "ecdsa-secp256k1-sha256" else "secp256r1")):
             key.verify(signature, data, ec.ECDSA(hashes.SHA256()))
         else:
             return False
