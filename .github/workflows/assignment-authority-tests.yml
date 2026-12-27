@@ -6,6 +6,7 @@ on:
       - "ordintegra/**"
       - "tests/test_assignment_release.py"
       - "tests/test_assignment_api.py"
+      - "tests/test_adapters.py"
       - "pyproject.toml"
       - ".github/workflows/assignment-authority-tests.yml"
   push:
