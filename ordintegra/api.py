@@ -118,7 +118,12 @@ def create_assignment_app(
                                 assignment_version: str, request: Request):
         if service is None:
             raise HTTPException(status_code=503, detail="ORDINTEGRA assignment authority is not configured")
-        principal = require(request, {"assignee-service", "assignee:" + (request.headers.get("x-assignee-principal", ""))})
+        try:
+            principal = principal_resolver(request)
+        except Exception as exc:
+            raise HTTPException(status_code=401, detail="authenticated assignee workload identity required") from exc
+        if not isinstance(principal, str) or not principal.strip():
+            raise HTTPException(status_code=401, detail="authenticated assignee workload identity required")
         try:
             body = await request.json()
         except Exception as exc:
